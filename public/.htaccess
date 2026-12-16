@@ -253,4 +253,16 @@
   RewriteRule ^blog/r_4_eiq9x/?$     /blog/engineer-work-style-independence-2026/       [R=301,L]
   RewriteRule ^blog/ls0935jh6/?$     /blog/freelance-at-home-skill-maintenance-2026/    [R=301,L]
   RewriteRule ^blog/18r19p1pe5mg/?$  /blog/freelance-engineer-highly-rated-2026/        [R=301,L]
+
+  # =============================================================
+  #  Phase F 物販系6本削除(2026-12-16・戦略凍結中・流入ゼロ・単価不足)
+  #  → 独立手順ハブ(作業環境5本)・コワーキング(ノマド1本)へ集約
+  #  ⚠ microCMS管理UIで6記事の closed 作業が必要(API DELETE不可)
+  # =============================================================
+  RewriteRule ^blog/freelance-dual-display-setup-2026/?$             /blog/freelance-engineer-how-to-become-2026/        [R=301,L]
+  RewriteRule ^blog/freelance-online-meeting-lighting-2026/?$        /blog/freelance-engineer-how-to-become-2026/        [R=301,L]
+  RewriteRule ^blog/freelance-webcam-for-online-meetings-2026/?$     /blog/freelance-engineer-how-to-become-2026/        [R=301,L]
+  RewriteRule ^blog/freelance-workspace-setup-2026/?$                /blog/freelance-engineer-how-to-become-2026/        [R=301,L]
+  RewriteRule ^blog/freelance-telework-microphone-comparison-2026/?$ /blog/freelance-engineer-how-to-become-2026/        [R=301,L]
+  RewriteRule ^blog/digital-nomad-tools-2026/?$                      /blog/freelance-coworking-space-comparison-2026/    [R=301,L]
 </IfModule>
