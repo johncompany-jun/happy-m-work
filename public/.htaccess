@@ -272,4 +272,59 @@
   #  目的: A8/felmatの77クリックがbot/prefetch/実読者のどれかを特定
   # =============================================================
   RewriteRule ^r/felmat/techelite/?$  https://t.felmat.net/fmcl?ak=A11181F.1.21543759.Z129129X&vod=  [R=302,L,QSD]
+
+  # =============================================================
+  #  Phase G 戦略整合性クリーンアップ(2026-12-24・43本301)
+  #  4条件(①4セグメント属 ②ASP接続 ③CV見込み ④実体験)不適合を集約先へ
+  #  ⚠ microCMS管理UIで43記事の closed 作業が必要(API DELETE不可)
+  # =============================================================
+
+  # --- AI技術解説/ツール比較28本 → AI残存記事へ ---
+  RewriteRule ^blog/claude-md-cursor-rules-design-guide-2026/?$          /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/mcp-model-context-protocol-intro-2026/?$             /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/notion-ai-mastery-2026/?$                            /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/ai-translation-tools-comparison-2026/?$              /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/langgraph-agent-building-intro-2026/?$               /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/openai-agents-sdk-intro-2026/?$                      /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/microsoft-copilot-vs-google-gemini-2026/?$           /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/v0-bolt-nocode-ai-development-2026/?$                /blog/ai-side-business-complete-guide-2026/      [R=301,L]
+  RewriteRule ^blog/perplexity-vs-felo-search-ai-2026/?$                 /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/github-copilot-mastery-2026/?$                       /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/cursor-composer-agent-guide-2026/?$                  /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/whisper-local-transcription-2026/?$                  /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/ai-image-generation-tools-comparison-2026/?$         /blog/ai-side-business-complete-guide-2026/      [R=301,L]
+  RewriteRule ^blog/ai-projects-gpt-claude-gemini-gems-2026/?$           /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/chatgpt-code-review-practice-2026/?$                 /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/ai-era-newbie-engineer-learning-2026/?$              /blog/ai-school-recommendation-2026/             [R=301,L]
+  RewriteRule ^blog/prompt-engineering-intro-2026/?$                     /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/chatgpt-meeting-minutes-automation-2026/?$           /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/ai-automation-business-10-tasks-2026/?$              /blog/ai-side-business-complete-guide-2026/      [R=301,L]
+  RewriteRule ^blog/vector-database-intro-2026/?$                        /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/claude-api-slack-bot-2026/?$                         /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/rag-implementation-guide-engineer-2026/?$            /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/vercel-ai-sdk-vs-langchain-2026/?$                   /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/ai-code-editor-comparison-2026/?$                    /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/chatgpt-claude-gemini-comparison-2026/?$             /blog/ai-utilization-rate-up-negotiation-2026/   [R=301,L]
+  RewriteRule ^blog/chatgpt-use-cases-2026-engineer/?$                   /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/ai-coding-tools-comparison-2026/?$                   /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+  RewriteRule ^blog/ai-development-efficiency-chatgpt-copilot-2026/?$    /blog/claude-code-freelance-productivity-2026/   [R=301,L]
+
+  # --- プログラミング技術解説10本 → ロードマップ/独立手順へ ---
+  RewriteRule ^blog/backend-vs-frontend-complete-guide-2026/?$           /blog/web-engineer-roadmap-2026/                  [R=301,L]
+  RewriteRule ^blog/docker-complete-guide-2026/?$                        /blog/web-engineer-roadmap-2026/                  [R=301,L]
+  RewriteRule ^blog/web-api-complete-guide-2026/?$                       /blog/web-engineer-roadmap-2026/                  [R=301,L]
+  RewriteRule ^blog/programming-language-guide-2026/?$                   /blog/web-engineer-roadmap-2026/                  [R=301,L]
+  RewriteRule ^blog/web-framework-comparison-2026/?$                     /blog/web-engineer-roadmap-2026/                  [R=301,L]
+  RewriteRule ^blog/engineer-portfolio-complete-guide-2026/?$            /blog/web-engineer-roadmap-2026/                  [R=301,L]
+  RewriteRule ^blog/engineer-learning-resources-2026/?$                  /blog/programming-self-study-guide-2026/          [R=301,L]
+  RewriteRule ^blog/server-guide-for-side-business-2026/?$               /blog/freelance-engineer-how-to-become-2026/      [R=301,L]
+  RewriteRule ^blog/domain-registration-guide-2026/?$                    /blog/freelance-engineer-how-to-become-2026/      [R=301,L]
+  RewriteRule ^blog/freelance-nodejs-server-comparison-2026/?$           /blog/freelance-engineer-how-to-become-2026/      [R=301,L]
+
+  # --- 周辺機器・VPN等5本 → 情報漏洩対策/独立手順へ ---
+  RewriteRule ^blog/freelance-telework-microphone-comparison-2026/?$     /blog/freelance-engineer-how-to-become-2026/      [R=301,L]
+  RewriteRule ^blog/nordvpn-vs-millenvpn-detailed-2026/?$                /blog/freelance-security-complete-guide-2026/     [R=301,L]
+  RewriteRule ^blog/freelance-vpn-dedicated-ip-2026/?$                   /blog/freelance-security-complete-guide-2026/     [R=301,L]
+  RewriteRule ^blog/engineer-vpn-comparison-2026/?$                      /blog/freelance-security-complete-guide-2026/     [R=301,L]
+  RewriteRule ^blog/freelance-project-management-tools-2026/?$           /blog/freelance-engineer-how-to-become-2026/      [R=301,L]
 </IfModule>
