@@ -265,4 +265,11 @@
   RewriteRule ^blog/freelance-workspace-setup-2026/?$                /blog/freelance-engineer-how-to-become-2026/        [R=301,L]
   RewriteRule ^blog/freelance-telework-microphone-comparison-2026/?$ /blog/freelance-engineer-how-to-become-2026/        [R=301,L]
   RewriteRule ^blog/digital-nomad-tools-2026/?$                      /blog/freelance-coworking-space-comparison-2026/    [R=301,L]
+
+  # =============================================================
+  #  アフィリエイトリダイレクタ(2026-12-24・読者クリック実測のため)
+  #  /r/<asp>/<program> → aff URL への302。access_logでIP/UA/Refererを記録
+  #  目的: A8/felmatの77クリックがbot/prefetch/実読者のどれかを特定
+  # =============================================================
+  RewriteRule ^r/felmat/techelite/?$  https://t.felmat.net/fmcl?ak=A11181F.1.21543759.Z129129X&vod=  [R=302,L,QSD]
 </IfModule>
