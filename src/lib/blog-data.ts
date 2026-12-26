@@ -8,6 +8,67 @@ import {
   isMicroCMSEnabled,
 } from './microcms';
 
+// Phase F/G 戦略整合性クリーンアップ対象(public/.htaccess で301送出済)
+// microCMS側はpublishedのままなので、ビルド時に除外して重複ページ/sitemap汚染を防ぐ
+const EXCLUDED_SLUGS = new Set<string>([
+  // Phase F (2026-12-16) 物販系6本
+  'freelance-dual-display-setup-2026',
+  'freelance-online-meeting-lighting-2026',
+  'freelance-webcam-for-online-meetings-2026',
+  'freelance-workspace-setup-2026',
+  'freelance-telework-microphone-comparison-2026',
+  'digital-nomad-tools-2026',
+  // Phase G (2026-12-24) AI技術解説/ツール比較 28本
+  'claude-md-cursor-rules-design-guide-2026',
+  'mcp-model-context-protocol-intro-2026',
+  'notion-ai-mastery-2026',
+  'ai-translation-tools-comparison-2026',
+  'langgraph-agent-building-intro-2026',
+  'openai-agents-sdk-intro-2026',
+  'microsoft-copilot-vs-google-gemini-2026',
+  'v0-bolt-nocode-ai-development-2026',
+  'perplexity-vs-felo-search-ai-2026',
+  'github-copilot-mastery-2026',
+  'cursor-composer-agent-guide-2026',
+  'whisper-local-transcription-2026',
+  'ai-image-generation-tools-comparison-2026',
+  'ai-projects-gpt-claude-gemini-gems-2026',
+  'chatgpt-code-review-practice-2026',
+  'ai-era-newbie-engineer-learning-2026',
+  'prompt-engineering-intro-2026',
+  'chatgpt-meeting-minutes-automation-2026',
+  'ai-automation-business-10-tasks-2026',
+  'vector-database-intro-2026',
+  'claude-api-slack-bot-2026',
+  'rag-implementation-guide-engineer-2026',
+  'vercel-ai-sdk-vs-langchain-2026',
+  'ai-code-editor-comparison-2026',
+  'chatgpt-claude-gemini-comparison-2026',
+  'chatgpt-use-cases-2026-engineer',
+  'ai-coding-tools-comparison-2026',
+  'ai-development-efficiency-chatgpt-copilot-2026',
+  // Phase G プログラミング技術解説 10本
+  'backend-vs-frontend-complete-guide-2026',
+  'docker-complete-guide-2026',
+  'web-api-complete-guide-2026',
+  'programming-language-guide-2026',
+  'web-framework-comparison-2026',
+  'engineer-portfolio-complete-guide-2026',
+  'engineer-learning-resources-2026',
+  'server-guide-for-side-business-2026',
+  'domain-registration-guide-2026',
+  'freelance-nodejs-server-comparison-2026',
+  // Phase G 周辺機器・VPN 5本 (microphone-comparison は Phase F と重複)
+  'nordvpn-vs-millenvpn-detailed-2026',
+  'freelance-vpn-dedicated-ip-2026',
+  'engineer-vpn-comparison-2026',
+  'freelance-project-management-tools-2026',
+]);
+
+export function isExcludedSlug(slug: string): boolean {
+  return EXCLUDED_SLUGS.has(slug);
+}
+
 // （任意）ローカルMD記事を使う場合の型
 export interface LocalEntry {
   data: {
@@ -92,11 +153,13 @@ export async function getAllPostSummaries(): Promise<BlogPostSummary[]> {
   );
 
   // 公開日時の降順で返す
-  return results.sort((a, b) => {
-    const da = a.pubDate.valueOf();
-    const db = b.pubDate.valueOf();
-    return db - da;
-  });
+  return results
+    .filter((p) => !EXCLUDED_SLUGS.has(p.slug))
+    .sort((a, b) => {
+      const da = a.pubDate.valueOf();
+      const db = b.pubDate.valueOf();
+      return db - da;
+    });
 }
 
 export async function getAllPostDetails(): Promise<BlogPostDetail[]> {
@@ -123,7 +186,7 @@ export async function getAllPostDetails(): Promise<BlogPostDetail[]> {
     }))
   );
 
-  return results;
+  return results.filter((p) => !EXCLUDED_SLUGS.has(p.slug));
 }
 
 export async function getBlogSlugs(): Promise<string[]> {
@@ -137,8 +200,8 @@ export async function getBlogSlugs(): Promise<string[]> {
   const local = await getLocalEntries();
   slugs.push(...local.map((e) => e.data.slug));
 
-  // 重複除去
-  return Array.from(new Set(slugs));
+  // 重複除去 + 除外対象をフィルタ
+  return Array.from(new Set(slugs)).filter((s) => !EXCLUDED_SLUGS.has(s));
 }
 
 export async function getBlogDetail(slug: string): Promise<BlogPostDetail> {
